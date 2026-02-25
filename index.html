@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sami Hosting Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui;
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      background: #020617;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 24px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .card {
+      background: #020617;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    input {
+      background: #1e293b;
+      color: white;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .site {
+      background: #020617;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+🚀 Sami Hosting Panel
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Create Website</h2>
+    <input id="site" placeholder="sitename (example: mysite)">
+    <button onclick="createSite()">Create Website</button>
+  </div>
+
+  <div class="card">
+    <h2>Your Websites</h2>
+    <div id="sites"></div>
+  </div>
+
+</div>
+
+<script>
+async function createSite() {
+  const name = document.getElementById('site').value;
+  if (!name) return alert("Enter site name");
+
+  const res = await fetch('/api/create', {
+    method: 'POST',
+    body: JSON.stringify({ name })
+  });
+
+  const data = await res.json();
+  alert(data.message);
+  loadSites();
+}
+
+async function loadSites() {
+  const res = await fetch('/api/sites');
+  const data = await res.json();
+
+  const box = document.getElementById('sites');
+  box.innerHTML = "";
+
+  data.forEach(site => {
+    box.innerHTML += `
+      <div class="site">
+        <span>${site}.sami-s.dev</span>
+        <a href="https://${site}.sami-s.dev" target="_blank">
+          <button>Visit</button>
+        </a>
+      </div>
+    `;
+  });
+}
+
+loadSites();
+</script>
+
+</body>
+</html>
